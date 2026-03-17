@@ -14,7 +14,8 @@ export default function ReadySection() {
         </p>
 
         <a
-          href="#solicitar"
+          href="/box-credit.apk"
+          download
           className="inline-flex items-center gap-3 bg-black text-white px-10 py-4 rounded-full text-lg md:text-xl font-semibold hover:opacity-80 transition-all"
         >
           SOLICITAR AHORA

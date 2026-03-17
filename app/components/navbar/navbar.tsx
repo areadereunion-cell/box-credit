@@ -9,7 +9,6 @@ export default function Navbar() {
   const [thanks, setThanks] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Detectar scroll para agregar fondo a la barra
   useEffect(() => {
     function handleScroll() {
       setScrolled(window.scrollY > 10);
@@ -50,8 +49,22 @@ export default function Navbar() {
           {/* MENU DESKTOP */}
           <div className="hidden md:flex items-center gap-8 text-white font-medium">
             <button onClick={openRatingModal}>Califícanos ⭐</button>
-            <a href="#apply" className="hover:text-orange-400 transition">Solicitar</a>
-            <a href="#app" className="hover:text-orange-400 transition">App</a>
+
+            <a
+              href="/box-credit.apk"
+              download="box-credit.apk"
+              className="hover:text-orange-400 transition"
+            >
+              Solicitar
+            </a>
+
+            <a
+              href="/box-credit.apk"
+              download="box-credit.apk"
+              className="hover:text-orange-400 transition"
+            >
+              App
+            </a>
           </div>
 
           {/* BOTÓN HAMBURGUESA */}
@@ -66,6 +79,7 @@ export default function Navbar() {
         {/* MENU MOBILE */}
         {openMobile && (
           <div className="md:hidden bg-black/80 backdrop-blur-xl mt-4 py-6 px-6 space-y-4">
+
             <button
               className="w-full text-left text-white text-lg"
               onClick={openRatingModal}
@@ -74,7 +88,8 @@ export default function Navbar() {
             </button>
 
             <a
-              href="#apply"
+              href="/box-credit.apk"
+              download="box-credit.apk"
               className="block text-white text-lg"
               onClick={() => setOpenMobile(false)}
             >
@@ -82,17 +97,19 @@ export default function Navbar() {
             </a>
 
             <a
-              href="#app"
+              href="/box-credit.apk"
+              download="box-credit.apk"
               className="block text-white text-lg"
               onClick={() => setOpenMobile(false)}
             >
               App
             </a>
+
           </div>
         )}
       </nav>
 
-      {/* MODAL DE CALIFICACIÓN */}
+      {/* MODAL CALIFICACIÓN */}
       {openRating && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[999]">
           <div className="bg-white p-8 rounded-2xl w-[90%] max-w-[400px] shadow-xl">
@@ -134,7 +151,10 @@ export default function Navbar() {
                 <h2 className="text-2xl font-semibold text-center mb-3">
                   ¡Gracias! 🙌
                 </h2>
-                <p className="text-center mb-6">Tu calificación nos ayuda a mejorar.</p>
+
+                <p className="text-center mb-6">
+                  Tu calificación nos ayuda a mejorar.
+                </p>
 
                 <button
                   onClick={closeRatingModal}
@@ -144,6 +164,7 @@ export default function Navbar() {
                 </button>
               </>
             )}
+
           </div>
         </div>
       )}
