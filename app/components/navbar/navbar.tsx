@@ -1,20 +1,49 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import {
+  useState,
+  useEffect,
+} from "react";
+
+import {
+  Menu,
+  X,
+  Star,
+  Download,
+  ArrowUpRight,
+} from "lucide-react";
 
 export default function Navbar() {
-  const [openMobile, setOpenMobile] = useState(false);
-  const [openRating, setOpenRating] = useState(false);
-  const [rating, setRating] = useState(0);
-  const [thanks, setThanks] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [openMobile, setOpenMobile] =
+    useState(false);
+
+  const [openRating, setOpenRating] =
+    useState(false);
+
+  const [rating, setRating] =
+    useState(0);
+
+  const [thanks, setThanks] =
+    useState(false);
+
+  const [scrolled, setScrolled] =
+    useState(false);
 
   useEffect(() => {
     function handleScroll() {
       setScrolled(window.scrollY > 10);
     }
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener(
+      "scroll",
+      handleScroll
+    );
+
+    return () =>
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
   }, []);
 
   function openRatingModal() {
@@ -25,6 +54,7 @@ export default function Navbar() {
 
   function closeRatingModal() {
     setOpenRating(false);
+
     setTimeout(() => {
       setRating(0);
       setThanks(false);
@@ -35,137 +65,260 @@ export default function Navbar() {
     <>
       {/* NAVBAR */}
       <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
-        ${scrolled ? "bg-black/60 backdrop-blur-xl py-3" : "bg-transparent py-5"}`}
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+          scrolled
+            ? "bg-black/50 backdrop-blur-2xl border-b border-white/10 py-4"
+            : "bg-transparent py-6"
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+        {/* GLOW */}
+        <div className="absolute inset-0 bg-gradient-to-r from-violet-600/5 via-fuchsia-600/5 to-pink-600/5 pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-6 flex items-center justify-between">
 
           {/* LOGO */}
-          <div className="flex items-center gap-3">
-            <img src="/logo.gif" className="h-8" alt="LOGO" />
-            <span className="text-white text-2xl font-semibold">BOX CREDIT</span>
+          <div className="flex items-center gap-4">
+
+            <div className="relative">
+
+              <div className="absolute inset-0 bg-violet-500/40 blur-2xl rounded-full" />
+
+              <img
+                src="/logo.gif"
+                className="relative h-11 w-auto object-contain"
+                alt="YupiCash"
+              />
+
+            </div>
+
+            <div className="flex flex-col">
+
+              <span className="text-white text-2xl font-black tracking-tight">
+                YupiCash
+              </span>
+
+              <span className="text-white/40 text-xs">
+                Fast Digital Loans
+              </span>
+
+            </div>
+
           </div>
 
-          {/* MENU DESKTOP */}
-          <div className="hidden md:flex items-center gap-8 text-white font-medium">
-            <button onClick={openRatingModal}>Califícanos ⭐</button>
-
-            <a
-              href="/box-credit.apk"
-              download="box-credit.apk"
-              className="hover:text-orange-400 transition"
-            >
-              Solicitar
-            </a>
-
-            <a
-              href="/box-credit.apk"
-              download="box-credit.apk"
-              className="hover:text-orange-400 transition"
-            >
-              App
-            </a>
-          </div>
-
-          {/* BOTÓN HAMBURGUESA */}
-          <button
-            className="md:hidden text-white text-3xl"
-            onClick={() => setOpenMobile(!openMobile)}
-          >
-            ☰
-          </button>
-        </div>
-
-        {/* MENU MOBILE */}
-        {openMobile && (
-          <div className="md:hidden bg-black/80 backdrop-blur-xl mt-4 py-6 px-6 space-y-4">
+          {/* DESKTOP MENU */}
+          <div className="hidden md:flex items-center gap-10 text-white font-medium">
 
             <button
-              className="w-full text-left text-white text-lg"
               onClick={openRatingModal}
+              className="hover:text-violet-400 transition-all duration-300"
             >
-              Califícanos ⭐
+              Califícanos
             </button>
 
             <a
-              href="/box-credit.apk"
-              download="box-credit.apk"
-              className="block text-white text-lg"
-              onClick={() => setOpenMobile(false)}
+              href="#beneficios"
+              className="hover:text-violet-400 transition-all duration-300"
             >
-              Solicitar
+              Beneficios
             </a>
 
             <a
-              href="/box-credit.apk"
-              download="box-credit.apk"
-              className="block text-white text-lg"
-              onClick={() => setOpenMobile(false)}
+              href="#requisitos"
+              className="hover:text-violet-400 transition-all duration-300"
             >
-              App
+              Requisitos
+            </a>
+
+            <a
+              href="/yupicash.apk"
+              download="yupicash.apk"
+              className="group inline-flex items-center gap-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 px-6 py-3 rounded-2xl text-white font-semibold shadow-[0_15px_50px_rgba(139,92,246,0.35)] transition-all duration-300 hover:scale-105"
+            >
+              Descargar App
+
+              <Download className="w-4 h-4" />
             </a>
 
           </div>
-        )}
-      </nav>
 
-      {/* MODAL CALIFICACIÓN */}
-      {openRating && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[999]">
-          <div className="bg-white p-8 rounded-2xl w-[90%] max-w-[400px] shadow-xl">
-
-            {!thanks ? (
-              <>
-                <h2 className="text-2xl font-semibold text-center mb-3">
-                  Califica tu experiencia
-                </h2>
-
-                <div className="flex justify-center gap-3 my-5">
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <span
-                      key={s}
-                      onClick={() => setRating(s)}
-                      className={`text-4xl cursor-pointer ${
-                        s <= rating ? "text-yellow-400" : "text-gray-400"
-                      }`}
-                    >
-                      ★
-                    </span>
-                  ))}
-                </div>
-
-                <button
-                  disabled={rating === 0}
-                  onClick={() => setThanks(true)}
-                  className={`w-full py-3 rounded-full text-white font-semibold transition ${
-                    rating === 0
-                      ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-orange-500 hover:bg-orange-600"
-                  }`}
-                >
-                  Continuar →
-                </button>
-              </>
+          {/* MOBILE BUTTON */}
+          <button
+            className="md:hidden w-12 h-12 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-xl text-white flex items-center justify-center"
+            onClick={() =>
+              setOpenMobile(!openMobile)
+            }
+          >
+            {openMobile ? (
+              <X className="w-6 h-6" />
             ) : (
-              <>
-                <h2 className="text-2xl font-semibold text-center mb-3">
-                  ¡Gracias! 🙌
-                </h2>
-
-                <p className="text-center mb-6">
-                  Tu calificación nos ayuda a mejorar.
-                </p>
-
-                <button
-                  onClick={closeRatingModal}
-                  className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-full"
-                >
-                  Cerrar
-                </button>
-              </>
+              <Menu className="w-6 h-6" />
             )}
+          </button>
+
+        </div>
+
+        {/* MOBILE MENU */}
+        {openMobile && (
+          <div className="md:hidden mt-5 px-6">
+
+            <div className="bg-black/60 border border-white/10 backdrop-blur-2xl rounded-[28px] p-6 space-y-5">
+
+              <button
+                className="w-full text-left text-white text-lg hover:text-violet-400 transition-all"
+                onClick={() => {
+                  openRatingModal();
+                  setOpenMobile(false);
+                }}
+              >
+                Califícanos ⭐
+              </button>
+
+              <a
+                href="#beneficios"
+                className="block text-white text-lg hover:text-violet-400 transition-all"
+                onClick={() =>
+                  setOpenMobile(false)
+                }
+              >
+                Beneficios
+              </a>
+
+              <a
+                href="#requisitos"
+                className="block text-white text-lg hover:text-violet-400 transition-all"
+                onClick={() =>
+                  setOpenMobile(false)
+                }
+              >
+                Requisitos
+              </a>
+
+              <a
+                href="/yupicash.apk"
+                download="yupicash.apk"
+                className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl text-white font-semibold shadow-[0_15px_50px_rgba(139,92,246,0.35)]"
+                onClick={() =>
+                  setOpenMobile(false)
+                }
+              >
+                Descargar App
+
+                <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </a>
+
+            </div>
 
           </div>
+        )}
+
+      </nav>
+
+      {/* MODAL */}
+      {openRating && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[999] px-6">
+
+          <div className="relative bg-[#12051f] border border-white/10 rounded-[36px] w-full max-w-[430px] overflow-hidden shadow-[0_25px_120px_rgba(0,0,0,0.45)]">
+
+            {/* GLOW */}
+            <div className="absolute top-[-80px] right-[-80px] w-[220px] h-[220px] bg-fuchsia-500/20 rounded-full blur-3xl" />
+
+            <div className="relative z-10 p-10">
+
+              {!thanks ? (
+                <>
+
+                  {/* ICON */}
+                  <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-600 to-fuchsia-500 flex items-center justify-center shadow-[0_15px_50px_rgba(139,92,246,0.35)] mx-auto mb-8">
+
+                    <Star className="w-10 h-10 text-white fill-white" />
+
+                  </div>
+
+                  {/* TITLE */}
+                  <h2 className="text-4xl font-black text-center text-white leading-tight">
+                    Califícanos
+                  </h2>
+
+                  <p className="text-white/60 text-center mt-4 leading-relaxed">
+                    Tu opinión nos ayuda a mejorar
+                    la experiencia de YupiCash.
+                  </p>
+
+                  {/* STARS */}
+                  <div className="flex justify-center gap-4 my-10">
+
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <button
+                        key={s}
+                        onClick={() =>
+                          setRating(s)
+                        }
+                        className={`transition-all duration-300 hover:scale-125 ${
+                          s <= rating
+                            ? "text-yellow-400"
+                            : "text-white/20"
+                        }`}
+                      >
+                        <Star
+                          className={`w-10 h-10 ${
+                            s <= rating
+                              ? "fill-yellow-400"
+                              : ""
+                          }`}
+                        />
+                      </button>
+                    ))}
+
+                  </div>
+
+                  {/* BUTTON */}
+                  <button
+                    disabled={rating === 0}
+                    onClick={() =>
+                      setThanks(true)
+                    }
+                    className={`w-full py-4 rounded-2xl text-white font-semibold text-lg transition-all duration-300 ${
+                      rating === 0
+                        ? "bg-white/10 cursor-not-allowed"
+                        : "bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:scale-[1.02]"
+                    }`}
+                  >
+                    Continuar
+                  </button>
+
+                </>
+              ) : (
+                <>
+
+                  {/* SUCCESS */}
+                  <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-600 to-fuchsia-500 flex items-center justify-center shadow-[0_15px_50px_rgba(139,92,246,0.35)] mx-auto mb-8 text-4xl">
+                    💜
+                  </div>
+
+                  <h2 className="text-4xl font-black text-center text-white">
+                    ¡Gracias!
+                  </h2>
+
+                  <p className="text-white/60 text-center mt-5 leading-relaxed">
+                    Tu calificación nos ayuda a seguir
+                    mejorando la experiencia YupiCash.
+                  </p>
+
+                  <button
+                    onClick={closeRatingModal}
+                    className="mt-10 w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-semibold text-lg hover:scale-[1.02] transition-all duration-300"
+                  >
+                    Cerrar
+                  </button>
+
+                </>
+              )}
+
+            </div>
+
+          </div>
+
         </div>
       )}
     </>
